@@ -1,5 +1,10 @@
 {% extends "layout.html" %}
 {% block body %}
+{% if request.args.get('capture_active') %}
+    <div class="alert alert-warning" role="alert">
+        Stop the capture before removing its frames.
+    </div>
+{% endif %}
 
 <div class="border rounded w-100" style="padding:5px;">
     <div class="form-group">

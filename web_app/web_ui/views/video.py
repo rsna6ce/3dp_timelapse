@@ -87,12 +87,16 @@ def encode_trigger():
     if trigger == 'encode':
         encode_thread.queue.put({'frames_dir':frames_dir, 'frame_rate':frame_rate})
     elif trigger == 'remove':
-        print('remove', frames_dir)
         if param['capture_dir']=='{DEFAULT}':
             frames_basedir=web_ui_path + '/../captured/frames'
         else:
             frames_basedir = param['capture_dir']
-        shutil.rmtree(frames_basedir+'/'+frames_dir)
+        frames_path = frames_basedir + '/' + frames_dir
+        if (inner_status.capture_running and
+                os.path.realpath(frames_path) == os.path.realpath(inner_status.capture_job_dir)):
+            return redirect(url_for('video', capture_active=1))
+        print('remove', frames_dir)
+        shutil.rmtree(frames_path)
     return redirect(url_for('video'))
 
 @app.route('/encode/status')
